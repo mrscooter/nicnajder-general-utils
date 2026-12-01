@@ -5,5 +5,8 @@ keybind = performable:ctrl+shift+arrow_right=goto_split:right
 keybind = performable:ctrl+shift+arrow_up=goto_split:up
 keybind = performable:ctrl+shift+arrow_down=goto_split:down
 
+# Ghostty falls back to its built-in font where Intel One Mono is not installed.
+font-family = "Intel One Mono"
+
 # Machine-local settings; term-theme writes the theme line there.
 config-file = ?local.ghostty

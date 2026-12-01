@@ -11,6 +11,8 @@ Shared configs for the [Ghostty](https://ghostty.org) terminal and the [Zellij](
 
 Requires Ghostty >= 1.2, Zellij >= 0.45 and `~/.local/bin` on `PATH`.
 
+The Ghostty config sets the font to [Intel One Mono](https://github.com/intel/intel-one-mono). Install it yourself (unzip the release's TTFs into `~/.local/share/fonts/`, then `fc-cache -f`); without it Ghostty uses its built-in font.
+
 ```bash
 cd ~/Tools/nicnajder-general-utils    # wherever you cloned the repo
 ./install.sh --check terminal         # dry run: lists what would change
@@ -71,6 +73,8 @@ The shared configs never contain the theme. `term-theme` writes it to two untrac
   ```bash
   echo 'font-size = 13' >> ~/.config/ghostty/local.ghostty    # then reload (Ctrl+Shift+,) or open a new window
   ```
+
+  `term-theme` rewrites only the `theme = ...` line and leaves the rest of the file alone. To use another font on one machine, reset the list first, because repeated `font-family` lines add fallbacks instead of replacing: `font-family = ""`, then `font-family = "Your Font"`.
 
 - `~/.config/zellij/themes/active.kdl`: a copy of the chosen Zellij theme, renamed to `active` (the shared `config.kdl` uses `theme "active"`). Its first line, `// term-theme: <name>`, records which theme it is.
 
