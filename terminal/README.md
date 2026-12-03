@@ -51,6 +51,8 @@ Ghostty:
 | `Ctrl+Shift+W` | close the focused split | close the whole tab |
 | `Ctrl+Shift+K` | close the tab | unbound |
 | `Ctrl+Shift+Arrows` | move to the split in that direction | Left/Right switch tabs |
+| `Ctrl+Enter` | nothing (goes to the program in the terminal) | toggle fullscreen |
+| `F11` | toggle fullscreen | unbound |
 
 Tabs still switch with `Ctrl+PageUp` / `Ctrl+PageDown` or `Alt+1`...`Alt+9`.
 
