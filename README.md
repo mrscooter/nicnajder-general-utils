@@ -77,7 +77,7 @@ Type the command in Claude Code, optionally followed by the task, e.g. `/ncn:tas
 | `/ncn:3approaches` | one matter-of-taste decision in a GUI app (design, layout, copy, motion, a flow) as N variants you switch between live in the running app; after you pick, the rest is removed without a trace. Any stack; several decisions can be live side by side, each with its own switcher. Has a handoff mode: an unattended agent builds all variants and writes a manifest, a later session finalizes |
 | `/ncn:step-by-step` | being walked through a how-to one step per message, Claude waits for you in between |
 | `/ncn:write-issue` | writing and filing an issue in three parts: a short summary and readable specifics for people, and self-contained notes (state, decisions, rejected alternatives, how to verify) for the coding agent that will implement it |
-| `/ncn:condense` | making a text shorter without losing content: every fact, decision and caveat stays, repetition and filler go; a text that is already dense is left alone |
+| `/ncn:condense` | making a text shorter for its reader, in two modes: for a human (same understanding from a lighter, better ordered text; exotic detail may go) or for an AI agent (every operative fact stays, everything else goes); a text that is already dense is left alone |
 | `/ncn:nitrancina` | Claude speaks nitránčina, the Slovak dialect of Nitra |
 
 Skills load from the checkout: edits to `claude/skills/*/SKILL.md` apply at the next session start or after `/reload-plugins`.

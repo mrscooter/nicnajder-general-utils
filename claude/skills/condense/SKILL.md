@@ -1,43 +1,36 @@
 ---
 name: condense
-description: Rewrite a text so a reader understands the same from fewer words - every fact, decision and caveat kept, the fluff removed. Not a word-count exercise - a text that is already dense is left as it is. Use when the user invokes /ncn:condense or asks to condense, tighten, shorten or cut the fluff from a text, document, issue, message or section.
+description: Shorten a text for its reader without losing what that reader needs, in one of two modes - for a human (same understanding from a clearer, lighter text) or for an AI agent (every operative fact kept, everything else removed). A text that is already dense is left alone. Use when the user invokes /ncn:condense or asks to condense, tighten, shorten or cut the fluff from a text, document, issue, prompt or section.
 ---
 
-# condense - same understanding, fewer words
+# condense - shorter for the reader it is meant for
 
-The measure is the reader, not the length: after reading the shorter text they must know what they would have known from the original (aim: practically all of it). If the text is already dense, say so and change little or nothing. Never cut to hit a number.
+Length is not the goal. If the text is already dense, say so and change little or nothing.
 
-## Keep
+## Pick the mode
 
-- Every fact, number, name, path, command, condition, decision, its reason, and every caveat or reservation.
-- The order of importance and the document's own structure, voice and format conventions.
-- Code blocks, quotes and anything meant to be copied: verbatim.
-- Terms the reader needs defined.
+The user names it ("for human", "for agent"). Otherwise take it from who reads the text: issue summaries, docs, messages are for humans; prompts, skills, rule files, agent notes are for agents. A document with both kinds of section gets each mode where it applies. Unclear: human.
 
-## Cut
+## For a human
 
-- The same thing said twice, in one section or across sections. Keep it where it is needed most.
-- Preamble, announcements of what follows, closing recaps, meta-commentary about the text.
-- Hedges and filler ("basically", "in order to", "it is worth noting that").
-- Explanations of what the reader of this document already knows.
-- Empty sections and headings with one line under them.
+The test: after reading, they hold the same picture in their head.
 
-## Reshape, when it lets the reader find things faster
+- Keep the story, the decisions with their reasons, and the caveats that change what the reader does or expects.
+- Drop repetition, preamble, recaps, hedges, filler, and what this reader already knows.
+- Drop exotic detail too: rare edge conditions and technical add-ons that bury the point. People learn more from less, well ordered.
+- Reshape for scanning: lists for enumerations, tables for comparisons, the most important first.
+- Keep it readable: full sentences, no invented abbreviations, no symbols for words.
 
-- A sentence that enumerates becomes a list; items compared on the same properties become a table.
-- Near-duplicate points are merged; a long qualifying clause becomes its own short sentence.
+## For an AI agent
 
-## Do not
+The test: it can act exactly as it could from the original.
 
-- Buy brevity with the reader's effort: no dropped articles, no invented abbreviations, no arrows or symbols for words, no telegraphic notes.
-- Change meaning, emphasis or the level of certainty. Add nothing.
-- Touch what was not given to you to condense.
+- Keep every operative fact: names, paths, numbers, commands, conditions, edge cases, decisions and what was rejected. Exact strings stay exact.
+- Drop everything else: narrative, motivation that changes no action, politeness, emphasis, repetition, explanations of the obvious.
+- Compact phrasing, lists and tables are fine as long as nothing becomes ambiguous.
 
-## Procedure
+## Both modes
 
-1. Read the whole text and note what a reader takes from it: the facts, decisions and caveats.
-2. Rewrite.
-3. Check the note against the result: each item must still be there. Put back what went missing.
-4. Answer with the condensed text, then one line with the size before and after, and a short list of anything removed that a reader might miss, so it can be restored.
-
-Change a file, an issue or a document in place only when the user names it as the target; otherwise return the text.
+- Code blocks, quotes and anything to be copied stay verbatim. Change no meaning and no level of certainty. Add nothing.
+- Answer with the condensed text, the size before and after, and what was left out that someone might want back (in human mode: the exotic details).
+- Edit a file, issue or document in place only when the user names it as the target.
