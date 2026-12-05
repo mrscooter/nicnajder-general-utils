@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")" && pwd -P)
-ALL=(claude terminal)
+ALL=(claude terminal zsh)
 
 usage() {
     cat <<EOF
@@ -17,6 +17,7 @@ Components:
   claude      Claude Code: CLAUDE.md, GLOBAL-GENERAL-CLAUDE.md and LOCAL-CLAUDE.md, the status
               line, and the ncn plugin (skills, session-start check) in ~/.claude
   terminal    Ghostty and Zellij configs and themes in ~/.config, term-theme in ~/.local/bin
+  zsh         shared oh-my-zsh aliases in ~/.oh-my-zsh/custom
 
 Options:
   --check     report what differs from the repo, change nothing; may come anywhere
