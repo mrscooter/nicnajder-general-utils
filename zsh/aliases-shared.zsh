@@ -21,7 +21,7 @@ alias ncngu-br="git -C ${(q)_ncngu} branch --show-current"
 
 # Rarely used tools that are easy to forget.
 alias mytools="cat ${(q)_ncngu}/mytools.md"
-alias mytools-edit="nano ${(q)_ncngu}/mytools.md"
+alias mytools-edit="micro ${(q)_ncngu}/mytools.md"
 
 # Checked out under ~/Tools on every machine.
 alias webdev-zsh='cd ~/Tools/WedDevDockerRun/FullStackWebDevDocker && ./zsh-into-docker-container.sh'

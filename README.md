@@ -22,7 +22,7 @@ Requirements:
 - bash, git
 - `claude` component: the [Claude Code](https://claude.com/claude-code) CLI (`claude`) and `jq`
 - `terminal` component: Ghostty >= 1.2, Zellij >= 0.45, `~/.local/bin` on `PATH`
-- `zsh` component: zsh with [oh-my-zsh](https://ohmyz.sh), custom folder in `~/.oh-my-zsh/custom` (or set `ZSH_CUSTOM` for the install)
+- `zsh` component: zsh with [oh-my-zsh](https://ohmyz.sh), custom folder in `~/.oh-my-zsh/custom` (or set `ZSH_CUSTOM` for the install); `micro` for the `*-edit` and `alias-add*` aliases
 
 ```bash
 git clone https://github.com/mrscooter/nicnajder-general-utils.git ~/Tools/nicnajder-general-utils
