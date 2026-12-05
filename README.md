@@ -11,6 +11,7 @@ An installer symlinks the configs from this checkout into place, so editing a fi
 | [`claude/`](claude/) | Claude Code: global rules (`~/.claude/CLAUDE.md`), a two-line status line, and the `ncn` plugin with skills (`/ncn:task-journal`, ...) | `./install.sh claude` |
 | [`terminal/`](terminal/) | Ghostty + Zellij configs and keybindings, 9 matched color themes, the `term-theme` switcher, a vertical-tabs Zellij layout | `./install.sh terminal` |
 | [`zsh/`](zsh/) | oh-my-zsh aliases for every machine (`glol`, `gnpb`, `alias-ls`, `ncngu-pull`, ...); each machine keeps its own in an untracked `aliases.zsh` | `./install.sh zsh` |
+| [`mytools.md`](mytools.md) | short list of rarely used tools that are easy to forget; `mytools` prints it, `mytools-edit` edits it | with `./install.sh zsh` |
 | [`gdb/`](gdb/) | GDB snippets | source by hand, see [below](#use-the-gdb-snippet) |
 | `lib/link.sh` | helpers shared by the component installers | - |
 

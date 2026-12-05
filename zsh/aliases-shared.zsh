@@ -19,4 +19,15 @@ alias alias-add-shared="micro ${(q)_ncngu}/zsh/aliases-shared.zsh"
 alias ncngu-pull="git -C ${(q)_ncngu} pull"
 alias ncngu-br="git -C ${(q)_ncngu} branch --show-current"
 
+# Rarely used tools that are easy to forget.
+alias mytools="cat ${(q)_ncngu}/mytools.md"
+alias mytools-edit="nano ${(q)_ncngu}/mytools.md"
+
+# Checked out under ~/Tools on every machine.
+alias webdev-zsh='cd ~/Tools/WedDevDockerRun/FullStackWebDevDocker && ./zsh-into-docker-container.sh'
+alias webdev-up='cd ~/Tools/WedDevDockerRun/FullStackWebDevDocker && ./up.sh'
+alias gdd-zsh='cd ~/Tools/GeneralDevDockerRun/GeneralDevDocker && ./zsh-into-docker-container.sh'
+alias gdd-up='cd ~/Tools/GeneralDevDockerRun/GeneralDevDocker && ./up.sh'
+alias proton-drive='~/Tools/proton-drive'
+
 unset _ncngu
