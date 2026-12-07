@@ -18,6 +18,7 @@ An issue has two readers: a person who must understand in a minute what and why,
 ### 2. Specifics (for humans, as long as the task needs)
 
 - The outline of what was agreed: target shape, behaviour, the parts involved. Sub-headings, short bullets, a layout sketch or a table where they help.
+- For a bug, always: how to reproduce it, at a high level. If no reproduction is known, give the best idea that might lead to one and mark it as unverified.
 - Key decisions, each with its one-line reason.
 - Out of scope.
 - Acceptance criteria ("Done when") if they are clear and can be expressed. For work judged by eye or by review (design, front-end polish, exploration) say how it will be judged instead, or leave the section out. Do not invent criteria.
