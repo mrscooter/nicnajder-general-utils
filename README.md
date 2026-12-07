@@ -10,6 +10,8 @@ An installer symlinks the configs from this checkout into place, so editing a fi
 |---|---|---|
 | [`claude/`](claude/) | Claude Code: global rules (`~/.claude/CLAUDE.md`), a two-line status line, and the `ncn` plugin with skills (`/ncn:task-journal`, ...) | `./install.sh claude` |
 | [`terminal/`](terminal/) | Ghostty + Zellij configs and keybindings, 9 matched color themes, the `term-theme` switcher, a vertical-tabs Zellij layout | `./install.sh terminal` |
+| [`zsh/`](zsh/) | oh-my-zsh aliases for every machine (`gitlogoneline`, `gnpb`, `alias-ls`, `ncngu-pull`, ...); each machine keeps its own in an untracked `aliases.zsh` | `./install.sh zsh` |
+| [`mytools.md`](mytools.md) | short list of rarely used tools that are easy to forget; `mytools` prints it, `mytools-edit` edits it | with `./install.sh zsh` |
 | [`gdb/`](gdb/) | GDB snippets | source by hand, see [below](#use-the-gdb-snippet) |
 | `lib/link.sh` | helpers shared by the component installers | - |
 
@@ -20,6 +22,7 @@ Requirements:
 - bash, git
 - `claude` component: the [Claude Code](https://claude.com/claude-code) CLI (`claude`) and `jq`
 - `terminal` component: Ghostty >= 1.2, Zellij >= 0.45, `~/.local/bin` on `PATH`
+- `zsh` component: zsh with [oh-my-zsh](https://ohmyz.sh), the install finds its custom folder (`$ZSH_CUSTOM`) by asking zsh, and a plain `./install.sh` skips the component when oh-my-zsh is missing; `micro` for the `*-edit` and `alias-add*` aliases
 
 ```bash
 git clone https://github.com/mrscooter/nicnajder-general-utils.git ~/Tools/nicnajder-general-utils
@@ -93,6 +96,16 @@ zellij -l vtabs           # Zellij with the tab list in a left sidebar
 
 Ghostty and Zellij switch together, live. The choice is per machine and stays out of the repo. Theme list, editing the configs and adding a theme: [`terminal/README.md`](terminal/README.md).
 
+### Add aliases
+
+```bash
+alias-add          # this machine only: $ZSH_CUSTOM/aliases.zsh, untracked
+alias-add-shared   # every machine: zsh/aliases-shared.zsh in the checkout, commit it
+alias-ls           # print both files
+```
+
+New aliases apply in new shells, or after `omz reload`. oh-my-zsh sources the shared file first, so a local alias with the same name wins.
+
 ### Use the GDB snippet
 
 `gdb/silence-noisy-signals.gdb` stops GDB from pausing on, and printing, the signals multithreaded C++ apps raise constantly (SIGPIPE, SIGUSR1/2, SIG32-34); the app still receives them. Load it in every GDB session:
@@ -118,7 +131,7 @@ cd ~/Tools/nicnajder-general-utils
 claude plugin uninstall ncn@nicnajder-general-utils
 claude plugin marketplace remove nicnajder-general-utils
 # Remove every link that points into this checkout.
-find ~/.claude ~/.config/ghostty ~/.config/zellij ~/.local/bin -maxdepth 2 -type l -lname "$(pwd -P)/*" -delete
+find ~/.claude ~/.config/ghostty ~/.config/zellij ~/.local/bin "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}" -maxdepth 2 -type l -lname "$(pwd -P)/*" -delete
 ls backups/                                          # one directory per install run that moved something
 cp -a --remove-destination backups/<date>_<time>/. ~/
 ```
