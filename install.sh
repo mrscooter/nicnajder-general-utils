@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")" && pwd -P)
-ALL=(claude terminal)
+ALL=(claude terminal zsh)
 
 usage() {
     cat <<EOF
@@ -17,6 +17,8 @@ Components:
   claude      Claude Code: CLAUDE.md, GLOBAL-GENERAL-CLAUDE.md and LOCAL-CLAUDE.md, the status
               line, key bindings, and the ncn plugin (skills, session-start check) in ~/.claude
   terminal    Ghostty and Zellij configs and themes in ~/.config, term-theme in ~/.local/bin
+  zsh         shared oh-my-zsh aliases in oh-my-zsh's custom folder; skipped without oh-my-zsh
+              unless named
 
 Options:
   --check     report what differs from the repo, change nothing; may come anywhere
@@ -43,7 +45,8 @@ for a; do
         *) set -- "$@" "$a" ;;
     esac
 done
-(( $# )) || set -- "${ALL[@]}"
+# Tells a component that it was not asked for by name, so it may skip a machine it does not fit.
+(( $# )) || { set -- "${ALL[@]}"; export INSTALL_OPTIONAL=1; }
 # Validate every name before installing anything.
 for c; do
     [[ " ${ALL[*]} " == *" $c "* ]] || { echo "unknown component: $c (have: ${ALL[*]}; see --help)" >&2; exit 2; }
