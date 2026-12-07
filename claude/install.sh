@@ -16,6 +16,8 @@ Set up the shared Claude Code config from this checkout in ~/.claude:
                             touched after
   statusline-command.sh     link to claude/statusline-command.sh
   settings.json             statusLine set to run it; the only key set here, the rest stays as is
+  keybindings.json          link to claude/keybindings.json: the key bindings added on top of
+                            Claude Code's defaults, the same on every machine
   plugin ncn@nicnajder-general-utils
                             claude/ itself, loaded in place: the skills (/ncn:3approaches, ...) and a
                             session-start check that runs this script with --check and warns if
@@ -23,8 +25,8 @@ Set up the shared Claude Code config from this checkout in ~/.claude:
 Also removes links in ~/.claude/skills that point into this checkout (old skill links). When
 ~/.claude/skills itself is a link, it is removed if it points to claude/skills, else moved to the
 backups. Idempotent: re-run after a git pull that adds files.
-Needs the claude and jq commands. keybindings.json is never edited here; in settings.json only
-statusLine is, and \`claude plugin\` adds its own two entries for the plugin.
+Needs the claude and jq commands. In settings.json only statusLine is edited here, and
+\`claude plugin\` adds its own two entries for the plugin.
 
 Options:
   --check     report what differs from the repo, change nothing
@@ -100,6 +102,7 @@ if [[ ! -e $DEST/LOCAL-CLAUDE.md ]]; then
 fi
 link "$SRC/statusline-command.sh" "$DEST/statusline-command.sh"
 statusline
+link "$SRC/keybindings.json" "$DEST/keybindings.json"
 
 # Inside the plugin's own session-start hook (CLAUDE_PLUGIN_ROOT is set) the plugin evidently
 # loads, so skip the slow CLI query there.
