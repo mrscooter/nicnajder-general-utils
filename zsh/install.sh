@@ -3,8 +3,17 @@
 set -euo pipefail
 
 SRC=$(cd "$(dirname "$0")" && pwd -P)
-# Not exported by oh-my-zsh, so usually unset here; honored when it is.
-CUSTOM=${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}
+# oh-my-zsh does not export ZSH_CUSTOM, so it is usually unset here: ask an interactive zsh, which
+# has read .zshrc. The last line only, in case .zshrc prints something.
+custom_dir() {
+    local d=
+    if [[ -n ${ZSH_CUSTOM:-} ]]; then echo "$ZSH_CUSTOM"; return; fi
+    if command -v zsh >/dev/null; then
+        d=$(zsh -ic 'print -r -- $ZSH_CUSTOM' 2>/dev/null </dev/null | tail -n 1) || true
+    fi
+    echo "${d:-$HOME/.oh-my-zsh/custom}"
+}
+CUSTOM=$(custom_dir)
 usage() {
     cat <<EOF
 Usage: $0 [--check]
@@ -14,7 +23,8 @@ Symlink the shared oh-my-zsh aliases from this checkout:
 This machine's own aliases stay in $CUSTOM/aliases.zsh, untracked. oh-my-zsh
 sources it after the shared file, so a local alias wins on a clash. Links whose target was deleted
 or renamed in the repo are removed. Idempotent: re-run after a git pull that adds files.
-Needs oh-my-zsh installed; set ZSH_CUSTOM when it uses another custom folder.
+Needs oh-my-zsh installed. The custom folder is ZSH_CUSTOM if set, else what an interactive zsh
+reports, else ~/.oh-my-zsh/custom.
 
 Options:
   --check     report what differs from the repo, change nothing
@@ -29,7 +39,12 @@ EOF
 source "$SRC/../lib/link.sh" "$@"
 
 # Creating the custom folder without oh-my-zsh would make its installer refuse to run.
-[[ -d $CUSTOM ]] || { problem "$CUSTOM: missing, install oh-my-zsh first"; finish; }
+if [[ ! -d $CUSTOM ]]; then
+    # A run of every component (./install.sh without names) skips machines without oh-my-zsh.
+    if [[ -n ${INSTALL_OPTIONAL:-} ]]; then echo "  skipped: $CUSTOM missing, oh-my-zsh not installed"; exit 0; fi
+    problem "$CUSTOM: missing, install oh-my-zsh first"
+    finish
+fi
 outside "$CUSTOM"
 
 for f in "$SRC"/*.zsh; do link "$f" "$CUSTOM/$(basename "$f")"; done

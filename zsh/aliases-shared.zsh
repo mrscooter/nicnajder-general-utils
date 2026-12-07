@@ -5,14 +5,13 @@
 _ncngu=${${(%):-%x}:A:h:h}
 
 alias gitlogoneline='git log --graph --oneline'
-alias glol='gitlogoneline'
 alias git-nopager-branch='git --no-pager branch'
 alias gnpb='git-nopager-branch'
 
 # Debian and Ubuntu ship bat as batcat.
 if (( $+commands[batcat] && ! $+commands[bat] )); then alias bat='batcat'; fi
 
-alias alias-ls='cat $ZSH_CUSTOM/aliases*.zsh(N)'
+alias alias-ls='cat $ZSH_CUSTOM/aliases*.zsh'
 alias alias-add='micro $ZSH_CUSTOM/aliases.zsh'
 alias alias-add-shared="micro ${(q)_ncngu}/zsh/aliases-shared.zsh"
 
