@@ -17,6 +17,7 @@ alias alias-add-shared="micro ${(q)_ncngu}/zsh/aliases-shared.zsh"
 
 alias ncngu-pull="git -C ${(q)_ncngu} pull"
 alias ncngu-br="git -C ${(q)_ncngu} branch --show-current"
+alias ncngu-cd="cd ${(q)_ncngu}"
 
 # Rarely used tools that are easy to forget.
 alias mytools="cat ${(q)_ncngu}/mytools.md"
