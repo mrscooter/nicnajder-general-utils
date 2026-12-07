@@ -15,7 +15,7 @@ need no re-run).
 
 Components:
   claude      Claude Code: CLAUDE.md, GLOBAL-GENERAL-CLAUDE.md and LOCAL-CLAUDE.md, the status
-              line, and the ncn plugin (skills, session-start check) in ~/.claude
+              line, key bindings, and the ncn plugin (skills, session-start check) in ~/.claude
   terminal    Ghostty and Zellij configs and themes in ~/.config, term-theme in ~/.local/bin
   zsh         shared oh-my-zsh aliases in oh-my-zsh's custom folder; skipped without oh-my-zsh
               unless named

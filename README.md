@@ -8,7 +8,7 @@ An installer symlinks the configs from this checkout into place, so editing a fi
 
 | directory | what | how you get it |
 |---|---|---|
-| [`claude/`](claude/) | Claude Code: global rules (`~/.claude/CLAUDE.md`), a two-line status line, and the `ncn` plugin with skills (`/ncn:task-journal`, ...) | `./install.sh claude` |
+| [`claude/`](claude/) | Claude Code: global rules (`~/.claude/CLAUDE.md`), a two-line status line, key bindings, and the `ncn` plugin with skills (`/ncn:task-journal`, ...) | `./install.sh claude` |
 | [`terminal/`](terminal/) | Ghostty + Zellij configs and keybindings, 9 matched color themes, the `term-theme` switcher, a vertical-tabs Zellij layout | `./install.sh terminal` |
 | [`zsh/`](zsh/) | oh-my-zsh aliases for every machine (`gitlogoneline`, `gnpb`, `alias-ls`, `ncngu-pull`, ...); each machine keeps its own in an untracked `aliases.zsh` | `./install.sh zsh` |
 | [`mytools.md`](mytools.md) | short list of rarely used tools that are easy to forget; `mytools` prints it, `mytools-edit` edits it | with `./install.sh zsh` |
@@ -171,12 +171,14 @@ Then add `<name>` to `ALL` and to the help text in the top-level `install.sh`. `
 | `~/.claude/LOCAL-CLAUDE.md` | this machine's own rules: a plain file, created if missing, never touched after |
 | `~/.claude/statusline-command.sh` | link to `claude/statusline-command.sh` |
 | `statusLine` in `~/.claude/settings.json` | set to run the script above; no other key is touched |
+| `~/.claude/keybindings.json` | link to `claude/keybindings.json`: only the bindings added on top of Claude Code's built-in defaults |
 | plugin `ncn@nicnajder-general-utils` | `claude/` itself, loaded in place from the checkout: the skills and the session-start check |
 
 - `TOP-LEVEL-CLAUDE.md` is not named `CLAUDE.md` so that Claude doesn't load it as project instructions while working on this repo.
 - The plugin is listed in `.claude-plugin/marketplace.json` at the repo root, defined in `claude/.claude-plugin/plugin.json`; its session-start check is `claude/hooks/check-install.sh`.
 - `~/.claude/skills` must be a real directory or absent: the installer removes links in it that point into this checkout (skills come from the plugin), and a `~/.claude/skills` that is itself a link is removed (if it points to `claude/skills`) or moved to the backups.
-- `keybindings.json` and the rest of `settings.json` stay per machine; `claude plugin` adds its own two entries for the plugin.
+- `keybindings.json` is shared whole: Claude Code has no per-machine layer for it, so a binding for one machine only has no place yet.
+- The rest of `settings.json` stays per machine; `claude plugin` adds its own two entries for the plugin.
 
 ### The status line
 
