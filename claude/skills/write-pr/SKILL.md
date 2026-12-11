@@ -7,7 +7,7 @@ description: Write the description of a pull request or merge request (GitHub, G
 
 A pull request (merge request) has two readers: a person who must see in a minute what changed and why, and AI agents that later review the change or build on it without this conversation. Write for both, in this order.
 
-The goal is a description that reads easily and is ready for review by both. Its size follows the change: a small fix gets a few lines, never the full form.
+The goal is a description that reads easily and is ready for review by both. Its size follows the change: a small fix gets a few lines, never the full form. Its content follows the type of change (feature, bug fix, chore, design, ...): write what a reviewer of that type needs.
 
 ## Parts
 
@@ -32,7 +32,7 @@ One slot with three levels. The content decides, not the size of the diff.
 | Architecture | The change adds or reshapes structure: a new component, a moved responsibility, a changed data flow, ownership or public interface | The shape, then why this shape. Up to about 1500 characters. |
 
 - Architecture is high level, structured and very terse: the parts, what each is responsible for, how they talk to each other. Then "Why this shape" in one to three lines. Those lines are the key decisions: never write both sections.
-- Draw it when a drawing helps, as an ASCII sketch in a code block. An image or a UML diagram only when ASCII cannot show it.
+- Draw it when a drawing helps, as an ASCII diagram in a code block. An image or a UML diagram only when ASCII cannot show it.
 - A decision is key only if a reviewer would plausibly ask "why not the other way?".
 - A decision the issue already records is not repeated: link the issue.
 
@@ -91,14 +91,14 @@ Load the `condense` skill (`ncn:condense`) and write every part by its rules: hu
 - Remove the template's instructions to the author once a section is filled. A section with nothing to say gets "None." instead of being removed.
 - A section that a tool reads (changelog entry, release note) gets exactly what the template asks for and nothing more.
 - Details and the notes for AI agents are appended after the template's last section. If that last section is one a tool reads, put a heading above the notes so that they do not fall into it.
-- No template: `## Summary`, then `## Architecture` or `## Key decisions` if any, then `## Details` if any, then the notes.
+- No template: `## Summary`, then `## Architecture` or `## Key decisions` if any, then `## Details` if any, then the notes for agents.
 - Project and user rules about pull requests win over this skill where they differ.
 
 ## Creating and updating
 
 - Sources: the diff against the target branch, the commits, the issue and the conversation. Describe the whole diff, not the last commit. Check every claim against the diff, and report checks as they were really run.
-- Title: specific, in the form the repository's merged pull requests use.
+- Title: specific and fast to scan, says what the pull request is about.
 - New: push the branch if needed and create the pull request with the host's CLI. No reviewers, labels or milestones unless asked or the user's rules say so.
 - Existing: read the current description first, then rewrite it from the whole diff. Keep every ticked checkbox and every text someone else added; replace only what you wrote and what is stale.
-- Follow the user's writing rules (plain ASCII, no attribution lines).
+- No AI-attribution lines.
 - Answer with the link and with what was left out that someone might want back. Show a draft first only if the user asks for one.
