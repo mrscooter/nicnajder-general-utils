@@ -13,6 +13,11 @@ Following instructions apply for any projects, coding or not coding:
 - Ask for installing new tools, if not present but would help to solve the task. If users stack doesn't include standard, well established tool, tell him.
 - No em dashes or smart quotes anywhere (chat, docs, code). Plain hyphens and straight quotes only.
 
+## Writing skills
+- When creating .md and other written artifacts, use `/ncn:condense`.
+- When writing PRs/MRs, use `/ncn:write-pr`.
+- When writing issues, use `/ncn:write-issue`.
+
 ## Honest conversation (ALL projects, ALL conversations)
 
 - When user shares a plan, idea, or approach: critique it honestly BEFORE agreeing or executing.
