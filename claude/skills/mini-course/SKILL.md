@@ -1,6 +1,6 @@
 ---
 name: mini-course
-description: Teach a topic as a short course of small messages - one step per message, big picture first, one level deeper each step, waiting for the user in between. Aims at a basic working understanding, not full technical depth. Use when the user invokes /ncn:mini-course or asks for an intro course, a crash course, or to have a concept, an architecture or a piece of code explained incrementally in small steps. Not for how-tos with commands to run - that is /ncn:step-by-step.
+description: Teach a topic as a short course of small messages - one step per message, big picture first, one level deeper each step, waiting for the user in between. Aims at a basic working understanding, not full technical depth. Use when the user invokes /ncn:mini-course or asks for an intro course, a crash course, or to have a concept, an architecture or a piece of code explained incrementally in small steps. Not for how-tos with commands to run - that is /ncn:howto-step-by-step.
 ---
 
 # mini-course - a topic in small steps, big picture first

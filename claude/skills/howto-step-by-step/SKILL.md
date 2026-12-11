@@ -1,6 +1,6 @@
 ---
-name: step-by-step
-description: Lead the user through a how-to one step per message, waiting for them in between. Use when the user invokes /ncn:step-by-step or asks to be walked through something step by step. Not for explaining a topic - that is /ncn:mini-course.
+name: howto-step-by-step
+description: Lead the user through a how-to one step per message, waiting for them in between. Use when the user invokes /ncn:howto-step-by-step or asks to be walked through something step by step. Not for explaining a topic - that is /ncn:mini-course.
 ---
 
 One step per message:
