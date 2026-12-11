@@ -1,9 +1,9 @@
 ---
-name: resolve-one-by-one
-description: Walk a long answer or discussion with many points to resolve one message at a time - the general idea first, then each point, then the closer - moving on only after the user settles the current one. Use when the user invokes /ncn:resolve-one-by-one or asks to go through questions, proposals or decisions one by one. Not for code-review findings - that is /ncn:review-walkthrough.
+name: sbs-resolve
+description: Walk a long answer or discussion with many points to resolve one message at a time - the general idea first, then each point, then the closer - moving on only after the user settles the current one. Use when the user invokes /ncn:sbs-resolve or asks to go through questions, proposals or decisions one by one. Not for code-review findings - that is /ncn:sbs-review.
 ---
 
-# resolve-one-by-one - many points, one message each
+# sbs-resolve - many points, one message each
 
 - First message: general idea of what is discussed and general course of action if aplicable - the points and their order. Start on the points after the user agrees to it.
 - Then one point per message. The next point comes only after the user settles this one.
