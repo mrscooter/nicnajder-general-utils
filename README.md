@@ -76,15 +76,17 @@ Type the command in Claude Code, optionally followed by the task, e.g. `/ncn:tas
 | command | use it for |
 |---|---|
 | `/ncn:task-journal` | long, multi-session tasks (bug hunts, migrations, audits): keeps a journal on disk (brief, findings, status, progress log) that survives context compaction and new sessions |
-| `/ncn:review-walkthrough` | going through code-review findings one at a time (accept / reject / defer / won't fix), then implementing what was agreed; pairs with `/code-review` |
 | `/ncn:3approaches` | one matter-of-taste decision in a GUI app (design, layout, copy, motion, a flow) as N variants you switch between live in the running app; after you pick, the rest is removed without a trace. Any stack; several decisions can be live side by side, each with its own switcher. Has a handoff mode: an unattended agent builds all variants and writes a manifest, a later session finalizes |
-| `/ncn:howto-step-by-step` | being walked through a how-to one step per message, Claude waits for you in between |
-| `/ncn:mini-course` | learning any topic (a general concept from any field, an architecture, a piece of code) as a short course of small messages: big picture first, one layer deeper each step, with diagrams, worked examples and condensed code; gives a basic understanding, deep dives on request |
-| `/ncn:resolve-one-by-one` | a long answer or discussion with many points to resolve, walked one message at a time: the course of action first, then each point, then the closer; Claude moves on only after you settle the current point and changes nothing before you say so |
+| `/ncn:sbs-review` | going through code-review findings one at a time (accept / reject / defer / won't fix), then implementing what was agreed; pairs with `/code-review` |
+| `/ncn:sbs-howto` | being walked through a how-to one step per message, Claude waits for you in between |
+| `/ncn:sbs-course` | learning any topic (a general concept from any field, an architecture, a piece of code) as a short course of small messages: big picture first, one layer deeper each step, with diagrams, worked examples and condensed code; gives a basic understanding, deep dives on request |
+| `/ncn:sbs-resolve` | a long answer or discussion with many points to resolve, walked one message at a time: the course of action first, then each point, then the closer; Claude moves on only after you settle the current point and changes nothing before you say so |
 | `/ncn:write-issue` | writing and filing an issue in three parts: a short summary and readable specifics for people, and self-contained notes (state, decisions, rejected alternatives, how to verify) for the coding agent that will implement it |
 | `/ncn:write-pr` | writing a pull request (merge request) description and creating or updating the PR: a short summary for the reviewer, architecture or key decisions only when there are any, details only when the summary is not enough, and collapsed notes for the AI agents that review the change or build on it; follows the repository's PR/MR template |
 | `/ncn:condense` | making a text shorter for its reader, in two modes: for a human (same understanding from a lighter, better ordered text; exotic detail may go) or for an AI agent (every operative fact stays, everything else goes); a text that is already dense is left alone |
 | `/ncn:nitrancina` | Claude speaks nitránčina, the Slovak dialect of Nitra |
+
+The `sbs-` skills work step by step: one message at a time, waiting for you in between. Type `/ncn:sbs` to list them.
 
 Skills load from the checkout: edits to `claude/skills/*/SKILL.md` apply at the next session start or after `/reload-plugins`.
 

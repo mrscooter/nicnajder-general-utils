@@ -1,9 +1,9 @@
 ---
-name: review-walkthrough
-description: Guide a code-review findings list through a one-at-a-time triage discussion, then implement the agreed outcome. For each finding present Summary, Technical detail, Severity, Type, and a Proposed fix, then STOP and gather the user's accept/reject/defer/won't-fix/discuss decision before moving to the next; after every finding is resolved, show a decision log, get an explicit go-ahead, then implement (apply fixes, add regression tests, file issues for deferred items, verify). Use when the user invokes /ncn:review-walkthrough or asks to go through review findings step by step / one by one. Pairs with /code-review (which produces the findings); a process skill, not language-specific.
+name: sbs-review
+description: Guide a code-review findings list through a one-at-a-time triage discussion, then implement the agreed outcome. For each finding present Summary, Technical detail, Severity, Type, and a Proposed fix, then STOP and gather the user's accept/reject/defer/won't-fix/discuss decision before moving to the next; after every finding is resolved, show a decision log, get an explicit go-ahead, then implement (apply fixes, add regression tests, file issues for deferred items, verify). Use when the user invokes /ncn:sbs-review or asks to go through review findings step by step / one by one. Pairs with /code-review (which produces the findings); a process skill, not language-specific.
 ---
 
-# review-walkthrough - triage review findings one at a time, then implement
+# sbs-review - triage review findings one at a time, then implement
 
 A list of review findings becomes a guided, decision-by-decision conversation: each finding is presented in a fixed shape, you stop and collect the user's call, and nothing gets built until every finding has a decision and the user gives an explicit go-ahead. Then you implement exactly what was agreed - fixes, tests, filed issues for deferrals - and verify.
 
@@ -17,8 +17,8 @@ This is a process skill: it is language- and repo-agnostic. It adapts to the pro
 
 ## Invocation grammar
 
-- "/ncn:review-walkthrough" - triage the findings already in context (most recent `/code-review`).
-- "/ncn:review-walkthrough <pasted list | path/to/findings.json>" - triage the supplied set.
+- "/ncn:sbs-review" - triage the findings already in context (most recent `/code-review`).
+- "/ncn:sbs-review <pasted list | path/to/findings.json>" - triage the supplied set.
 - "go through these one by one", "let's discuss the findings step by step" - same skill.
 
 ## Inputs - where the findings come from

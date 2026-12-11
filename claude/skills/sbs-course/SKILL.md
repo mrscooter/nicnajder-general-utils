@@ -1,9 +1,9 @@
 ---
-name: mini-course
-description: Teach any topic as a short course of small messages - one step per message, big picture first, one layer deeper each step, waiting for the user in between. Aims at a basic working understanding, not full technical depth. Use when the user invokes /ncn:mini-course.
+name: sbs-course
+description: Teach any topic as a short course of small messages - one step per message, big picture first, one layer deeper each step, waiting for the user in between. Aims at a basic working understanding, not full technical depth. Use when the user invokes /ncn:sbs-course.
 ---
 
-# mini-course - a topic in small steps, big picture first
+# sbs-course - a topic in small steps, big picture first
 
 Any question can be the topic: a general concept from any field, or something specific in the material at hand (code, config, documents). Its answer has layers, from a high-level description down to specifics. The course walks them top down.
 
