@@ -29,5 +29,6 @@ alias webdev-up='cd ~/Tools/WedDevDockerRun/FullStackWebDevDocker && ./up.sh'
 alias gdd-zsh='cd ~/Tools/GeneralDevDockerRun/GeneralDevDocker && ./zsh-into-docker-container.sh'
 alias gdd-up='cd ~/Tools/GeneralDevDockerRun/GeneralDevDocker && ./up.sh'
 alias proton-drive='~/Tools/proton-drive'
+alias agents-to-claude='echo "@AGENTS.md" > CLAUDE.md'
 
 unset _ncngu
