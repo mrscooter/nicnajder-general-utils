@@ -1,6 +1,6 @@
 ---
 name: write-pr
-description: Write the description of a pull request or merge request (GitHub, GitLab, any host) and create the PR or update an existing one - a short summary for the human reviewer, architecture or key decisions only when there are any, details only when the summary is not enough, and collapsed notes for the AI agents that review the change or build on it. Follows the repository's PR/MR template when it has one. Use when the user invokes /ncn:write-pr or asks to write, create, open or update a pull request, merge request, PR or MR, or its description.
+description: Write the description of a pull request or merge request (GitHub, GitLab, any host) and create the PR or update an existing one - a short summary for the human reviewer, how to try the change in the running application, architecture or key decisions only when there are any, details only when the summary is not enough, and collapsed notes for the AI agents that review the change or build on it. Follows the repository's PR/MR template when it has one. Use when the user invokes /ncn:write-pr or asks to write, create, open or update a pull request, merge request, PR or MR, or its description.
 ---
 
 # write-pr - one description for the human reviewer and for the agents that come after
@@ -21,7 +21,15 @@ The goal is a description that reads easily and is ready for review by both. Its
 - Leave out what a reviewer does not need to judge the change: exit codes, tool versions, exact error strings, how the search was done, side stories. They go to the agent notes or nowhere.
 - If there is a Details part, the summary ends with a link to it: `More in [Details](#details).`
 
-### 2. Architecture or key decisions (for humans, only when there are any)
+### 2. How to try it (for humans, only when there is something to see)
+
+- The path through the running application that shows the change, as its user takes it: the role to log in as, where to go, what to do, what should happen. Numbered steps, up to about 600 characters.
+- The reader has the application running and knows its setup: nothing about checkout, build, start, ports or credentials.
+- No user interface to walk through: the command to run and the output to expect.
+- Only a path that was really walked. One that was not is marked "not tried".
+- Nothing to observe (refactoring, chore, documentation): no section.
+
+### 3. Architecture or key decisions (for humans, only when there are any)
 
 One slot with three levels. The content decides, not the size of the diff.
 
@@ -36,13 +44,13 @@ One slot with three levels. The content decides, not the size of the diff.
 - A decision is key only if a reviewer would plausibly ask "why not the other way?".
 - A decision the issue already records is not repeated: link the issue.
 
-### 3. Details (for humans, only when the summary is not enough)
+### 4. Details (for humans, only when the summary is not enough)
 
 - Not part of the form. Write it only when a reviewer needs more than the summary can carry within its limit. A small fix or a small, well defined task never has it.
 - The longer account of the solution: structured with sub-headings that fit the content, condensed, still for a person. It does not repeat the summary or the template's list of changed files.
 - Put `<a name="details"></a>` on its own line above the heading `## Details`: it makes the summary's link work on GitHub as well as on GitLab.
 
-### 4. Notes for AI agents (always, last, collapsed)
+### 5. Notes for AI agents (always, last, collapsed)
 
 Everything an agent needs to review this change or to continue it without the conversation it came from. Collapsed, so that a person sees one line:
 
@@ -69,7 +77,8 @@ If you continue this work: build on the decisions below, do not reopen them. If 
 
 ## Scale with the change
 
-- Small fix or small, well defined task: a summary of a few lines, nothing for part 2, no Details, agent notes of a few lines.
+- How to try it does not depend on size: a one-line fix that can be seen gets its steps.
+- Small fix or small, well defined task: a summary of a few lines, nothing for part 3, no Details, agent notes of a few lines.
 - Larger feature or restructuring: summary, Architecture or Key decisions, Details where the summary runs out, full agent notes.
 
 ## Limits
@@ -80,18 +89,18 @@ If you continue this work: build on the decisions below, do not reopen them. If 
 
 ## Condense
 
-Load the `condense` skill (`ncn:condense`) and write every part by its rules: human mode for parts 1 to 3, agent mode for part 4. Apply it silently: no size report in the description. If the skill cannot be loaded, say so and write by what its name asks.
+Load the `condense` skill (`ncn:condense`) and write every part by its rules: human mode for parts 1 to 4, agent mode for part 5. Apply it silently: no size report in the description. If the skill cannot be loaded, say so and write by what its name asks.
 
 ## Repository template
 
 - Look for one before writing: `.gitlab/merge_request_templates/` (`Default.md`, or the one the user names), `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, `pull_request_template.md` in the root or in `docs/`. File names in any letter case.
 - If there is one, its structure wins: keep its headings and their order, and fill each section with what it asks for, written by the rules above.
-- The summary goes into the section the template has for it (Summary, Description, What and why). Architecture or key decisions follow in the same section under a bold label, unless the template has its own place for them. Sub-headings the template has inside a section stay.
+- The summary goes into the section the template has for it (Summary, Description, What and why). How to try it and architecture or key decisions follow in the same section, each under a bold label, unless the template has its own place for them (How to test, Testing). Sub-headings the template has inside a section stay.
 - Checklists and anything else meant to be ticked: copied word for word, unticked. Ticking is for the author and the reviewer.
 - Remove the template's instructions to the author once a section is filled. A section with nothing to say gets "None." instead of being removed.
 - A section that a tool reads (changelog entry, release note) gets exactly what the template asks for and nothing more.
 - Details and the notes for AI agents are appended after the template's last section. If that last section is one a tool reads, put a heading above the notes so that they do not fall into it.
-- No template: `## Summary`, then `## Architecture` or `## Key decisions` if any, then `## Details` if any, then the notes for agents.
+- No template: `## Summary`, then `## How to try it` if any, then `## Architecture` or `## Key decisions` if any, then `## Details` if any, then the notes for agents.
 - Project and user rules about pull requests win over this skill where they differ.
 
 ## Creating and updating
