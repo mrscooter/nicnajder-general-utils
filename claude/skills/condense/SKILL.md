@@ -32,5 +32,5 @@ The test: it can act exactly as it could from the original.
 ## Both modes
 
 - Code blocks, quotes and anything to be copied stay verbatim. Change no meaning and no level of certainty. Add nothing.
-- Answer with the condensed text, the size before and after, and what was left out that someone might want back (in human mode: the exotic details).
+- Answer with the condensed text only: no size report, no list of what was left out.
 - Edit a file, issue or document in place only when the user names it as the target.
