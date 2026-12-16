@@ -13,7 +13,6 @@ An installer symlinks the configs from this checkout into place, so editing a fi
 | [`zsh/`](zsh/) | oh-my-zsh aliases for every machine (`gitlogoneline`, `gnpb`, `alias-ls`, `ncngu-pull`, ...); each machine keeps its own in an untracked `aliases.zsh` | `./install.sh zsh` |
 | [`ai-trash-space/`](ai-trash-space/) | `~/workdir/ai-trash-space`, a directory for one-shot AI conversations with its own `AGENTS.md` and `CLAUDE.md`; `ai-trash-cd` goes there | `./install.sh ai-trash-space` |
 | [`mytools.md`](mytools.md) | short list of rarely used tools that are easy to forget; `mytools` prints it, `mytools-edit` edits it | with `./install.sh zsh` |
-| [`gdb/`](gdb/) | GDB snippets | source by hand, see [below](#use-the-gdb-snippet) |
 | `lib/link.sh` | helpers shared by the component installers | - |
 
 ## Quick start
@@ -114,16 +113,6 @@ alias-ls           # print both files
 
 New aliases apply in new shells, or after `omz reload`. oh-my-zsh sources the shared file first, so a local alias with the same name wins.
 
-### Use the GDB snippet
-
-`gdb/silence-noisy-signals.gdb` stops GDB from pausing on, and printing, the signals multithreaded C++ apps raise constantly (SIGPIPE, SIGUSR1/2, SIG32-34); the app still receives them. Load it in every GDB session:
-
-```bash
-echo "source $HOME/Tools/nicnajder-general-utils/gdb/silence-noisy-signals.gdb" >> ~/.gdbinit
-```
-
-Or once, inside GDB: `source <checkout>/gdb/silence-noisy-signals.gdb`.
-
 ### Install without prompts (containers, scripts)
 
 ```bash
@@ -148,7 +137,7 @@ The oldest backup directory holds what was there before the first install. Keep 
 
 ### Add a new component
 
-Snippets that are only sourced or copied by hand just need a directory per tool (`gdb/`, `python/`, ...) and a line under [What's inside](#whats-inside). For something to install, add `<name>/install.sh` (executable) built on `lib/link.sh`:
+Snippets that are only sourced or copied by hand just need a directory per tool (`python/`, ...) and a line under [What's inside](#whats-inside). For something to install, add `<name>/install.sh` (executable) built on `lib/link.sh`:
 
 ```bash
 #!/usr/bin/env bash
