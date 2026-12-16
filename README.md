@@ -11,6 +11,7 @@ An installer symlinks the configs from this checkout into place, so editing a fi
 | [`claude/`](claude/) | Claude Code: global rules (`~/.claude/CLAUDE.md`), a two-line status line, key bindings, and the `ncn` plugin with skills (`/ncn:task-journal`, ...) | `./install.sh claude` |
 | [`terminal/`](terminal/) | Ghostty + Zellij configs and keybindings, 9 matched color themes, the `term-theme` switcher, a vertical-tabs Zellij layout | `./install.sh terminal` |
 | [`zsh/`](zsh/) | oh-my-zsh aliases for every machine (`gitlogoneline`, `gnpb`, `alias-ls`, `ncngu-pull`, ...); each machine keeps its own in an untracked `aliases.zsh` | `./install.sh zsh` |
+| [`ai-trash-space/`](ai-trash-space/) | `~/workdir/ai-trash-space`, a directory for one-shot AI conversations with its own `AGENTS.md` and `CLAUDE.md`; `ai-trash-cd` goes there | `./install.sh ai-trash-space` |
 | [`mytools.md`](mytools.md) | short list of rarely used tools that are easy to forget; `mytools` prints it, `mytools-edit` edits it | with `./install.sh zsh` |
 | [`gdb/`](gdb/) | GDB snippets | source by hand, see [below](#use-the-gdb-snippet) |
 | `lib/link.sh` | helpers shared by the component installers | - |
@@ -36,7 +37,8 @@ Read this before installing:
 
 - **The Claude rules are opinionated.** `~/.claude/CLAUDE.md` will load [`claude/GLOBAL-GENERAL-CLAUDE.md`](claude/GLOBAL-GENERAL-CLAUDE.md): the repo owner's rules for Claude (answer style, what it may do in git without asking, no attribution in commits, code style). Read it first. To use your own rules, fork the repo and edit that file.
 - **Existing configs get replaced, never deleted.** Anything in the way of a link (your `~/.claude/CLAUDE.md`, Ghostty or Zellij config, ...) is moved to `backups/<date>_<time>/` in the checkout. `~/.claude/CLAUDE.md` is only replaced after a warning where you type `YES`.
-- **Keep the checkout where it is.** Everything installed is a symlink into it. If you move it, re-run `./install.sh` from the new place.
+- **One exception: misspelled trash space directories are deleted, without a backup.** The `ai-trash-space` component removes `claude_trash_space`, `AiTrashSpace` and every other spelling of them from `~/workdir`, see [below](#the-ai-trash-space). `./install.sh --check` lists them first.
+- **Keep the checkout where it is.** Almost everything installed is a symlink into it. If you move it, re-run `./install.sh` from the new place.
 
 ## How-to
 
@@ -52,10 +54,10 @@ Prints `ok` per component, or every difference from the repo; exits 1 if anythin
 
 ```bash
 git pull
-./install.sh      # only needed when the pull added, removed or renamed files
+./install.sh      # only needed when the pull added, removed or renamed files, or changed ai-trash-space/
 ```
 
-Edits to existing files are live right away, the links already point at them. A re-run also removes links to files that were deleted or renamed in the repo.
+Edits to existing files are live right away, the links already point at them (the `ai-trash-space` rules are copies and need the re-run). A re-run also removes links to files that were deleted or renamed in the repo.
 
 ### Add Claude rules for one machine only
 
@@ -142,7 +144,7 @@ ls backups/                                          # one directory per install
 cp -a --remove-destination backups/<date>_<time>/. ~/
 ```
 
-The oldest backup directory holds what was there before the first install. Keep `--remove-destination`: with a link still in place, plain `cp -a` writes through it into the repo file. The installer also set `statusLine` in `~/.claude/settings.json` without backing up the old value: remove it or set your own back. The untracked local files (`~/.claude/LOCAL-CLAUDE.md`, `~/.config/ghostty/local.ghostty`, `~/.config/zellij/themes/active.kdl`) stay until you delete them.
+The oldest backup directory holds what was there before the first install. Keep `--remove-destination`: with a link still in place, plain `cp -a` writes through it into the repo file. The installer also set `statusLine` in `~/.claude/settings.json` without backing up the old value: remove it or set your own back. The untracked local files (`~/.claude/LOCAL-CLAUDE.md`, `~/.config/ghostty/local.ghostty`, `~/.config/zellij/themes/active.kdl`) and `~/workdir/ai-trash-space` stay until you delete them.
 
 ### Add a new component
 
@@ -193,3 +195,16 @@ Line 1: account, model, context use, effort, 5-hour and 7-day usage limits with 
 ### Terminal
 
 What gets linked where, the theme list and how the per-machine theme works: [`terminal/README.md`](terminal/README.md).
+
+### The AI trash space
+
+`./install.sh ai-trash-space` creates `~/workdir/ai-trash-space` (and `~/workdir` if missing), a directory for short one-shot AI conversations and tryouts.
+
+| in `~/workdir/ai-trash-space` | what it is |
+|---|---|
+| `AGENTS.md` | copy of `ai-trash-space/TRASH-SPACE-AGENTS.md`, the rules for conversations there |
+| `CLAUDE.md` | `@AGENTS.md`, so Claude Code reads the same rules |
+
+- The directory and both files are real, not links: Claude Code does not load an import that resolves outside the project until it is approved. To change the rules, edit the file in the checkout and re-run the installer; a copy edited in place is moved to the backups and replaced.
+- The same directory under another name in `~/workdir` is deleted with everything in it, without a backup: `claude` or `ai` + `trash` + `space` in any letter case, with `-`, `_` or nothing in between, except `ai-trash-space` itself.
+- Everything else in `~/workdir/ai-trash-space` is left alone.
