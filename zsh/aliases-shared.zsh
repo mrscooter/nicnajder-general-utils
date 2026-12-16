@@ -31,4 +31,7 @@ alias gdd-up='cd ~/Tools/GeneralDevDockerRun/GeneralDevDocker && ./up.sh'
 alias proton-drive='~/Tools/proton-drive'
 alias agents-to-claude='echo "@AGENTS.md" > CLAUDE.md'
 
+# Directory for short one-shot conversations/tryouts
+alias ai-trash-cd='cd ~/workdir/ai-trash-space'
+
 unset _ncngu
