@@ -35,6 +35,7 @@ cd ~/Tools/nicnajder-general-utils
 Read this before installing:
 
 - **The Claude rules are opinionated.** `~/.claude/CLAUDE.md` will load [`claude/GLOBAL-GENERAL-CLAUDE.md`](claude/GLOBAL-GENERAL-CLAUDE.md): the repo owner's rules for Claude (answer style, what it may do in git without asking, no attribution in commits, code style). Read it first. To use your own rules, fork the repo and edit that file.
+- **Only want the Claude skills?** `./claude/install.sh --plugin-only` sets up the `ncn` plugin and nothing else: your `~/.claude/CLAUDE.md`, `settings.json` and key bindings stay as they are, see [below](#install-only-the-claude-skills).
 - **Existing configs get replaced, never deleted.** Anything in the way of a link (your `~/.claude/CLAUDE.md`, Ghostty or Zellij config, ...) is moved to `backups/<date>_<time>/` in the checkout. `~/.claude/CLAUDE.md` is only replaced after a warning where you type `YES`.
 - **One exception: misspelled trash space directories are deleted, without a backup.** The `ai-trash-space` component removes `claude_trash_space`, `AiTrashSpace` and every other spelling of them from `~/workdir`, see [below](#the-ai-trash-space). `./install.sh --check` lists them first.
 - **Keep the checkout where it is.** Almost everything installed is a symlink into it. If you move it, re-run `./install.sh` from the new place.
@@ -48,6 +49,15 @@ Read this before installing:
 ```
 
 Prints `ok` per component, or every difference from the repo; exits 1 if anything differs. The `ncn` plugin runs the same check at every Claude Code session start and warns you when something is off.
+
+### Install only the Claude skills
+
+```bash
+./claude/install.sh --check --plugin-only    # dry run
+./claude/install.sh --plugin-only
+```
+
+Sets up the `ncn` plugin (the skills and the session-start check) and leaves the rest of `~/.claude` alone: no rules, no status line, no key bindings. The session-start check then looks at the plugin only, for as long as nothing in `~/.claude` links into the checkout. To get the rest later, run `./install.sh claude`.
 
 ### Update
 
@@ -176,6 +186,7 @@ Then add `<name>` to `ALL` and to the help text in the top-level `install.sh`. `
 - `~/.claude/skills` must be a real directory or absent: the installer removes links in it that point into this checkout (skills come from the plugin), and a `~/.claude/skills` that is itself a link is removed (if it points to `claude/skills`) or moved to the backups.
 - `keybindings.json` is shared whole: Claude Code has no per-machine layer for it, so a binding for one machine only has no place yet.
 - The rest of `settings.json` stays per machine; `claude plugin` adds its own two entries for the plugin.
+- `./claude/install.sh --plugin-only` sets up the last row of the table only.
 
 ### The status line
 

@@ -5,7 +5,7 @@ set -euo pipefail
 SRC=$(cd "$(dirname "$0")" && pwd -P)
 usage() {
     cat <<EOF
-Usage: $0 [--check] [--yes]
+Usage: $0 [--check] [--yes] [--plugin-only]
 
 Set up the shared Claude Code config from this checkout in ~/.claude:
   CLAUDE.md                 link to claude/TOP-LEVEL-CLAUDE.md, which imports the two files below
@@ -29,15 +29,25 @@ Needs the claude and jq commands. In settings.json only statusLine is edited her
 \`claude plugin\` adds its own two entries for the plugin.
 
 Options:
-  --check     report what differs from the repo, change nothing
-  -y, --yes   replace an existing CLAUDE.md without asking; it still goes to the backups
-  -h, --help  show this help
+  --check        report what differs from the repo, change nothing
+  -y, --yes      replace an existing CLAUDE.md without asking; it still goes to the backups
+  --plugin-only  set up (or check) only the ncn plugin: the skills and the session-start check.
+                 Your CLAUDE.md, settings.json and keybindings.json are not touched. The
+                 session-start check then looks at the plugin only, for as long as nothing in
+                 ~/.claude links into this checkout
+  -h, --help     show this help
 
 Anything in the way of a link is moved to backups/<date>_<time>/ in this checkout, never
 overwritten. Exit status: 0 all done or all in place, 1 something failed or differs, 2 bad
 arguments.
 EOF
 }
+# --plugin-only is this installer's own option: taken out before lib/link.sh reads the rest.
+PLUGIN_ONLY=0
+for a; do
+    shift
+    if [[ $a == --plugin-only ]]; then PLUGIN_ONLY=1; else set -- "$@" "$a"; fi
+done
 # shellcheck source=../lib/link.sh
 source "$SRC/../lib/link.sh" "$@"
 
@@ -91,19 +101,23 @@ statusline() {
     changed "$file: statusLine runs $DEST/statusline-command.sh"
 }
 
-# ~/.claude/CLAUDE.md imports the general rules and this machine's LOCAL-CLAUDE.md. An existing one
-# is only replaced after an explicit YES.
-link "$SRC/TOP-LEVEL-CLAUDE.md" "$DEST/CLAUDE.md" confirm
-link "$SRC/GLOBAL-GENERAL-CLAUDE.md" "$DEST/GLOBAL-GENERAL-CLAUDE.md"
-# LOCAL-CLAUDE.md is this machine's own file, not a link: created once, never touched again.
-if [[ ! -e $DEST/LOCAL-CLAUDE.md ]]; then
-    if (( CHECK )); then problem "$DEST/LOCAL-CLAUDE.md: missing"
-    else echo "# Machine-specific rules" > "$DEST/LOCAL-CLAUDE.md"; changed "created $DEST/LOCAL-CLAUDE.md"; fi
-fi
-link "$SRC/statusline-command.sh" "$DEST/statusline-command.sh"
-statusline
-link "$SRC/keybindings.json" "$DEST/keybindings.json"
+# config: everything but the plugin - the rules, the status line and the key bindings.
+config() {
+    # ~/.claude/CLAUDE.md imports the general rules and this machine's LOCAL-CLAUDE.md. An existing
+    # one is only replaced after an explicit YES.
+    link "$SRC/TOP-LEVEL-CLAUDE.md" "$DEST/CLAUDE.md" confirm
+    link "$SRC/GLOBAL-GENERAL-CLAUDE.md" "$DEST/GLOBAL-GENERAL-CLAUDE.md"
+    # LOCAL-CLAUDE.md is this machine's own file, not a link: created once, never touched again.
+    if [[ ! -e $DEST/LOCAL-CLAUDE.md ]]; then
+        if (( CHECK )); then problem "$DEST/LOCAL-CLAUDE.md: missing"
+        else echo "# Machine-specific rules" > "$DEST/LOCAL-CLAUDE.md"; changed "created $DEST/LOCAL-CLAUDE.md"; fi
+    fi
+    link "$SRC/statusline-command.sh" "$DEST/statusline-command.sh"
+    statusline
+    link "$SRC/keybindings.json" "$DEST/keybindings.json"
+}
 
+(( PLUGIN_ONLY )) || config
 # Inside the plugin's own session-start hook (CLAUDE_PLUGIN_ROOT is set) the plugin evidently
 # loads, so skip the slow CLI query there.
 [[ -n ${CLAUDE_PLUGIN_ROOT:-} ]] || plugin
