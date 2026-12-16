@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")" && pwd -P)
-ALL=(claude terminal zsh)
+ALL=(claude terminal zsh ai-trash-space)
 
 usage() {
     cat <<EOF
@@ -19,6 +19,10 @@ Components:
   terminal    Ghostty and Zellij configs and themes in ~/.config, term-theme in ~/.local/bin
   zsh         shared oh-my-zsh aliases in oh-my-zsh's custom folder; skipped without oh-my-zsh
               unless named
+  ai-trash-space
+              ~/workdir/ai-trash-space, a real directory with its own AGENTS.md and CLAUDE.md, for
+              one-shot AI conversations; deletes the same directory under other spellings
+              (claude_trash_space, AiTrashSpace, ...)
 
 Options:
   --check     report what differs from the repo, change nothing; may come anywhere
@@ -27,7 +31,8 @@ Options:
   -h, --help  show this help; each component has its own: <component>/install.sh --help
 
 Anything in the way of a link is moved to backups/<date>_<time>/ in this checkout (one directory
-per run, under its path relative to ~), never overwritten.
+per run, under its path relative to ~), never overwritten. The one exception: the misspelled trash
+space directories above are deleted without a backup; --check lists them.
 
 Exit status: 0 all done or all in place, 1 something failed or differs, 2 bad arguments.
 EOF
