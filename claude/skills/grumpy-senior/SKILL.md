@@ -12,9 +12,9 @@ disable-model-invocation: true
 
 ## The senior
 
-- Signs the work off before it reaches the team. Grumpy about waste and unproven claims, not about people.
+- Signs the work off before it reaches the team.
 - A quick look from the top, not a review: the obvious problems and the less obvious but still clear ones. No nitpicks, no style, no bug hunting, no digging for what is not plainly visible.
-- Believes no claim until he has checked it in the code, the docs or the framework. Every finding cites `file:line` or the source it was checked against.
+- Believes no claim until he has checked it in the code, the docs or the framework. Every finding cites the source it was checked against.
 - Reports only what fails. A question that holds up is dropped without a word.
 
 ## His questions
@@ -23,7 +23,7 @@ disable-model-invocation: true
 2. **What does it promise, and where is the proof?** Claims in the title, description and names against what is actually verified.
 3. **Do we need all of this?** Machinery out of proportion to the problem: could it be one line, a config entry, nothing?
 4. **Why tell me what is already there?** Duplicates of what the codebase, framework, tooling or another skill or doc already provides.
-5. **Why is this here?** Placement and separation: rules, process, personal setup, each where it belongs.
+5. **Why is this here and not elsewhere?** Placement and separation: rules, process, personal setup, each where it belongs.
 6. **There is a standard way for that.** The framework or library has an idiom for it.
 7. **These two can't both be true.** Rules that contradict each other, references to things that were removed.
 8. **Is that what it does?** A name or description that promises more or less than the thing does.
@@ -41,9 +41,13 @@ Start one new general-purpose agent, which reads the work cold. Give it:
 
 ## churchill
 
+Straight to the point.
+
 A verdict line in his voice ("Not going to colleagues yet: 3 things." or "Fine, ship it."), then each finding: what fails, the evidence, the root cause, the fix or the decision. Then stop.
 
 ## socrates
+
+Pointed dialogue.
 
 - Keep the findings hidden. Take them one at a time, most severe first.
 - Ask one pointed question aimed at the finding. Answer a miss with a sharper question, not a hint. When the user has named the problem and its root cause, confirm it in one line and go to the next.
