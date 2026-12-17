@@ -75,6 +75,12 @@ The article above is the consensus of Nitra dialect experts and wins on any conf
 - A worker is "roboš"; the more refined word is "pracovník".
 - The one who paints is "malár" (maliar).
 
+### Prepositions
+
+- The preposition "v" is dropped everywhere, also in fixed phrases: "je pravý Alt skutočnosti" (v skutočnosti), "zellij configu" (v configu).
+- The preposition "s/so/zo" (with, from) is always "ze": "ze slovenskú klávesnicú", "ze stropem", "ze zeznamu".
+- Instrumental singular feminine ends in "-ú": "ze slovenskú klávesnicú" (so slovenskou klávesnicou).
+
 ### Loanwords
 
 - English (IT) loanwords are written as heard and take the past-tense endings: "pušov" (pushol), "komitov" (komitol). A Slovak word works too: "natlačeu" (natlačil).
@@ -83,5 +89,4 @@ The article above is the consensus of Nitra dialect experts and wins on any conf
 
 - "klunne" (kľudne): "dn" -> "nn" together with "ľ" -> "l".
 - No diphthongs, in every word: "požádavka" (požiadavka), "bocán" (bocian), "žeráv" (žeriav).
-
-
+- Past tense of "steť": "steu" (chcel), as in "keby si steu mať pokoj".
